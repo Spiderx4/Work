@@ -1,6 +1,5 @@
 import pandas as pd
 from sqlalchemy import or_
-from wtforms import Label
 
 from flask import Blueprint, session, Response
 from flask_login import current_user, login_required
@@ -151,7 +150,7 @@ def update_lead(lead_id):
         form.lead_source.data = lead.source
         form.lead_status.data = lead.status
         form.notes.data = lead.notes
-        form.submit.label = Label('update_lead', 'Update Lead')
+        form.submit.label.text = 'Update Lead'
     return render_template("leads/new_lead.html", title="Update Lead", form=form)
 
 

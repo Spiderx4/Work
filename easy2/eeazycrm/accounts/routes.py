@@ -11,7 +11,6 @@ from eeazycrm.common.filters import CommonFilters
 from .forms import NewAccount, FilterAccounts, filter_accounts_adv_filters_query
 
 from eeazycrm.rbac import check_access
-from wtforms import Label
 
 accounts = Blueprint('accounts', __name__)
 
@@ -125,7 +124,7 @@ def update_account(account_id):
         form.country.data = account.country
         form.assignees.data = account.account_owner
         form.notes.data = account.notes
-        form.submit.label = Label('update_account', 'Update Account')
+        form.submit.label.text = 'Update Account'
     return render_template("accounts/new_account.html", title="Update Account", form=form)
 
 
@@ -187,4 +186,3 @@ def delete_account(account_id):
 def reset_filters():
     reset_accounts_filters()
     return redirect(url_for('accounts.get_accounts_view'))
-

@@ -1,7 +1,6 @@
 from flask_login import current_user, login_required
 from flask import render_template, flash, url_for, redirect, request, Blueprint, session
 import json
-from wtforms import Label
 from sqlalchemy import or_, text
 from datetime import date, timedelta
 
@@ -188,7 +187,7 @@ def update_contact(contact_id):
         form.assignees.data = contact.contact_owner
         form.accounts.data = contact.account
         form.notes.data = contact.notes
-        form.submit.label = Label('update_contact', 'Update Contact')
+        form.submit.label.text = 'Update Contact'
     return render_template("contacts/new_contact.html", title="Update Contact", form=form)
 
 

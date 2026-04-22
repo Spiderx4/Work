@@ -189,7 +189,6 @@ def finish():
                            data=data, form=form)
 
 
-@current_app.errorhandler(404)
+@install.app_errorhandler(404)
 def page_not_found(error):
     return redirect(url_for('install.sys_info'))
-

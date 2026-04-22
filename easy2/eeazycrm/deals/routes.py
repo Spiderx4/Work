@@ -3,7 +3,6 @@ from flask_login import current_user, login_required
 from flask import render_template, flash, url_for, redirect, request
 from sqlalchemy import or_
 import json
-from wtforms import Label
 
 from eeazycrm import db
 from .models import Deal, DealStage
@@ -161,7 +160,7 @@ def update_deal(deal_id):
         print(deal.contact)
         form.assignees.data = deal.deal_owner
         form.notes.data = deal.notes
-        form.submit.label = Label('update_deal', 'Update Deal')
+        form.submit.label.text = 'Update Deal'
     return render_template("deals/new_deal.html", title="Update Deal", form=form)
 
 
@@ -182,4 +181,3 @@ def reset_filters():
     reset_deal_filters()
     view_t = request.args.get('view_t', 'list', type=str)
     return redirect(url_for('deals.get_deals_view', view_t=view_t))
-
