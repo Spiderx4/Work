@@ -106,13 +106,6 @@ Installation Steps
    in the wizard and after finishing installation, stop the 
    application and start again by running the command in step #6.
    
-That's it folks. Your CRM is running.
-
-Report a Bug or Request a New Feature
-================================
-
-For reporting bugs in the system, you can raise a github issue or even request
-a new feature.
 
 
 
